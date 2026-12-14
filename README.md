@@ -14,7 +14,7 @@
 
 
 
-A custom Home Assistant Lovelace card that shows your recently added movies and TV shows from Plex. Auto-cycles through items with poster art, blurred background, synopsis, ratings, and color-coded indicators.
+A custom Home Assistant Lovelace card that shows your recently added movies and TV shows from Plex. Auto-cycles through items with poster art, blurred background, synopsis, ratings, and colour-coded indicators.
 
 [![HACS](https://img.shields.io/badge/HACS-Custom-blue)](https://github.com/hacs/integration)
 ![Platform](https://img.shields.io/badge/Platform-Home_Assistant-blue)
@@ -29,7 +29,7 @@ A custom Home Assistant Lovelace card that shows your recently added movies and 
 - Interleaved cycling — alternates between movies and TV shows
 - Poster art with blurred background transitions
 - Synopsis, ratings, genre, and "time ago" for each item
-- Color-coded dots — gold for movies, blue for TV shows
+- Colour-coded dots — gold for movies, blue for TV shows
 - Connects directly to your Plex server (no additional integrations required)
 - Deduplicates TV shows — only shows the most recent entry per series
 - **Visual editor** — configure the card through a graphical UI, no YAML required
@@ -98,6 +98,7 @@ For best results, set the card to span the full width of a section and give it p
 | `plex_token` | string | **Required** | Your Plex authentication token |
 | `movies_count` | number | `5` | Number of recently added movies to display |
 | `shows_count` | number | `5` | Number of recently added TV shows to display |
+| `refresh_interval` | number | `30` | Minutes between re-fetching your library, so new additions appear without reloading the page. `0` turns refreshing off |
 | `cycle_interval` | number | `8` | Seconds between cycling to the next item |
 | `title` | string | `"Recently Added"` | Header text (set to empty string to hide) |
 | `tmdb_api_key` | string | Empty (trailers disabled) | TMDB Read Access Token — enables the trailer button on movies |
@@ -184,3 +185,11 @@ Using Emby? Check out [emby-now-showing](https://github.com/rusty4444/emby-now-s
 Built by Sam Russell — AI used in development.
 
 YouTube trailer embedding approach adapted from [ha-youtubevideocard](https://github.com/loryanstrant/ha-youtubevideocard) by [loryanstrant](https://github.com/loryanstrant).
+
+## Development
+
+The card is a single file with no build step. Its behaviour is tested with Node 20 or later:
+
+```
+node --test test/card.test.mjs
+```
